@@ -108,7 +108,6 @@ btn('🧮 Calculateur IPv4','calcView'&&calcView,'Masque, réseau, broadcast, h�
 btn('✍️ Exercices générés',ex,'Calculs d’adresses, pare-feu, trous','feat');
 btn('🧠 Tous les thèmes',()=>run(mix(Q)),Q.length+' questions');
 for(let i=1;i<6;i++){const l=Q.filter(q=>q.t==i);btn(T[i],()=>run(mix(l)),l.length+' questions')}
-el('p','Fait avec Claude, à compléter avec ton cours.','note')}
 function memo(){clear();M.split('\n').forEach(l=>{if(l[0]=='#')el('h2',l.slice(1));else{const[t,d]=l.split('|'),c=el('div','','card');el('b',t,'',c);el('span',d,'',c)}});btn('Retour au menu',menu)}
 function run(list,open){let i=0,s=0;const bad=[];(function ask(){clear();
 if(i==list.length){el('h2',s+' / '+i);el('p',s>=i*.8?'🏆 Excellent !':s>=i/2?'👍 Pas mal, relis tes erreurs.':'🌱 Ça viendra !');bad.forEach(q=>{const d=el('div','','card');el('b',q.q,'',d);el('div','Bonne réponse : '+q.r,'',d);el('div',q.e,'note',d)});if(bad.length)btn('Refaire mes erreurs',()=>run(mix(bad),open),'','feat');return}
